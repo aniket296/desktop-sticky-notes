@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desktop-sticky-notes"
+version = "1.0.0"
+description = "Persistent Windows desktop sticky notes widget suite with interactive task tracking, recurring alarms, and system tray daemon."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Desktop Sticky Notes Contributors" }
+]
+dependencies = [
+    "Pillow>=10.0.0",
+    "pystray>=0.19.5",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pyinstaller>=6.0.0",
+]
+
+[project.scripts]
+desktop-sticky-notes = "src.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
